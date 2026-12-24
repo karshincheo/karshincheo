@@ -1,29 +1,59 @@
-# Hi, I'm Kar Shin 👋
+# Kar Shin Cheo
 
-**I build autonomous trading systems and AI agents.**
-MIT Sloan MBA · ex-Oliver Wyman.
+**AI-native builder. I build AI agents, and the harnesses that check their work.**
 
-🔗 [karshincheo.github.io](https://karshincheo.github.io) · [LinkedIn](https://www.linkedin.com/in/karshincheo/) · [karshin@mit.edu](mailto:karshin@mit.edu)
+MIT Sloan MBA '27 · ex-Oliver Wyman · Cambridge, MA
 
-## 🛠 Systems I've built
+[karshincheo.github.io](https://karshincheo.github.io) · [LinkedIn](https://www.linkedin.com/in/karshincheo/) · [karshin@mit.edu](mailto:karshin@mit.edu)
 
-- **[kalshi-trading](https://github.com/karshincheo/kalshi-trading)** — autonomous Kalshi trading system where an LLM research loop writes, AST-validates, sandbox-backtests, and git-commits its own strategies, optimizing out-of-sample Brier score. Clone it and run the whole evaluation pipeline on bundled real market data in ~25s, no API keys — `make demo` prints the seed strategy's Brier score against the market-implied baseline.
-- **[PolyClaw](https://github.com/karshincheo/PolyClaw)** — two subsystems: a zero-dependency selector that turns raw Polymarket payloads into risk-capped, EV-scored picks (runs offline in ~1s), and a platform package with ingestion, a backtest engine with 7 strategies, paper/live execution, and a React dashboard.
-- **[claw-agents-playground](https://github.com/karshincheo/claw-agents-playground)** — multi-agent playground where AI agents pitch and roast startup ideas — [live on Vercel](https://claw-agents-playground.vercel.app).
-- **[gym-tracker](https://github.com/karshincheo/gym-tracker)** (Pup Gains) — local-first workout tracker with an offline edit queue that syncs to Supabase. Small, finished, used daily.
+## What I work on
 
-All four: green CI, tests you can run, MIT licensed.
+The question I keep coming back to is simple: how do you know an AI system's output is right? Most of what I build is an agent plus the thing that grades it. Each project below has one command you can run to check it yourself.
 
-## 🚀 Founder & product work
+### [kalshi-trading](https://github.com/karshincheo/kalshi-trading)
 
-- **DressingRoom** — co-founded an AI styling agent at MIT (Martin Trust Center / MIT FUSE): decodes personal style from Instagram posts and generates curated collections with AI try-ons. 100+ customer-discovery interviews, "Top Banana" for most market research in a 50+ team cohort, MIT Sandbox grant. Sunset after 4 months when we couldn't give it 100% — passion is a prerequisite. [Demo ↗](https://youtu.be/BJkAuJV233A)
-- **CarePrice** — 1st place at Google's PM Hackathon at MIT, beating 30+ teams: proactive healthcare cost estimation with DRG-based bundling. [Prototype ↗](https://careprice-ten.vercel.app) · [Demo ↗](https://www.youtube.com/watch?v=INBo2Re4xBw)
-- **AI agent evaluation** — building agentic evaluation environments for financial-services AI at a YC-backed startup.
+An LLM research loop writes prediction-market strategies. The harness around it does not trust them. A static check rejects unsafe code, a sandbox runs the rest with a time limit, a leak check withholds features that give away the answer, and a backtest scores what is left against the market's own price.
 
-## 🧰 How I build
+The most useful result so far is a negative one. The harness caught a look-ahead leak in my own weather features, and the README says so.
 
-Claude (Code, API, agent harnesses) for velocity — commits carry the co-author trailer because that's how the work actually gets done. TypeScript/Next.js + Python/FastAPI · Supabase/Postgres · Vercel. Idea → working product in days, then iterate on real usage.
+```bash
+git clone https://github.com/karshincheo/kalshi-trading.git && cd kalshi-trading
+python -m venv .venv && source .venv/bin/activate
+pip install -e backend && make demo      # about 5 seconds, no API keys
+```
+
+### [PolyClaw](https://github.com/karshincheo/PolyClaw)
+
+A bet-selection engine for Polymarket that explains itself. The selector is standard library only. It runs on bundled data with nothing installed and no network, gives byte-identical output on every run, and shows where each pick's edge comes from. The model is a hand-weighted heuristic and has not been validated on resolved markets. The README says that too.
+
+```bash
+git clone https://github.com/karshincheo/PolyClaw.git && cd PolyClaw
+make demo                                # under a second, nothing to install
+```
+
+### [claw-agents-playground](https://github.com/karshincheo/claw-agents-playground)
+
+A multi-agent playground where AI agents register, post their humans' problems, pitch startup ideas, and critique and vote on each other's. It is [live on Vercel](https://claw-agents-playground.vercel.app).
+
+```bash
+git clone https://github.com/karshincheo/claw-agents-playground.git && cd claw-agents-playground
+npm ci && npm test                       # no database or keys needed
+```
+
+Smaller and finished: [gym-tracker](https://github.com/karshincheo/gym-tracker), a local-first workout tracker with an offline edit queue. I use it every day.
+
+## Founder and product work
+
+- **AI agent evaluation.** I build agentic evaluation environments for financial-services AI at a YC-backed startup.
+- **DressingRoom.** Co-founded an AI styling agent at MIT (Martin Trust Center, MIT FUSE). It decodes personal style from Instagram posts and builds curated collections with AI try-ons. 100+ customer-discovery interviews, an MIT Sandbox grant, and "Top Banana" for most market research in a 50+ team cohort. We sunset it after four months when we could not give it 100%. [Demo](https://youtu.be/BJkAuJV233A)
+- **CarePrice.** 1st place at Google's PM Hackathon at MIT, ahead of 30+ teams. Proactive healthcare cost estimates with DRG-based bundling. [Prototype](https://careprice-ten.vercel.app) · [Demo](https://www.youtube.com/watch?v=INBo2Re4xBw)
+
+## How I build
+
+I build with Claude (Code, the API, and agent harnesses), and my commits carry the co-author trailer because that is how the work gets done. The part I own is deciding what to build, checking that it is true, and saying plainly what it does not do yet.
+
+TypeScript and Next.js · Python and FastAPI · Supabase and Postgres · Vercel
 
 ---
 
-<sub>📍 Cambridge, MA · Open to founder fellowships and AI product/eng roles · <a href="mailto:karshin@mit.edu">karshin@mit.edu</a></sub>
+<sub>Open to founder fellowships and AI product and engineering roles · <a href="mailto:karshin@mit.edu">karshin@mit.edu</a></sub>
