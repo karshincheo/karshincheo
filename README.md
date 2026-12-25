@@ -12,9 +12,9 @@ The question I keep coming back to is simple: how do you know an AI system's out
 
 ### [kalshi-trading](https://github.com/karshincheo/kalshi-trading)
 
-An LLM research loop proposes prediction-market strategies, and a harness decides whether to believe them. A static check rejects code that reads files, opens the network or shells out. What passes runs in a subprocess with a time limit. A leak check withholds features that give away the answer, and a backtest scores what is left against the market's own price.
+An LLM research loop proposes prediction-market strategies, and a harness decides whether to believe them. A static check rejects the known ways to read files, open the network or shell out. It is a blocklist, not a sandbox, and the README shows one way past it. What passes runs in a subprocess with a time limit. A leak check withholds features that give away the answer, and a backtest scores what is left against the market's own price, net of fees.
 
-The most useful result so far is a negative one. I found a look-ahead leak in my own weather features, where the "forecast" was the outcome, so every earlier score was graded with the answer in hand. The harness now checks for it and the README says what is still unproven.
+The most useful result so far is a negative one. I found a look-ahead leak in my own weather features, where the "forecast" was the outcome, so every earlier score was graded with the answer in hand. The harness now checks for it. The loop has not been run end to end yet, so what you can run today is the harness, and the README says what is still unproven.
 
 ```bash
 git clone https://github.com/karshincheo/kalshi-trading.git && cd kalshi-trading
