@@ -12,13 +12,13 @@ The question I keep coming back to is simple: how do you know an AI system's out
 
 ### [kalshi-trading](https://github.com/karshincheo/kalshi-trading)
 
-An LLM research loop writes prediction-market strategies. The harness around it does not trust them. A static check rejects unsafe code, a sandbox runs the rest with a time limit, a leak check withholds features that give away the answer, and a backtest scores what is left against the market's own price.
+An LLM research loop proposes prediction-market strategies, and a harness decides whether to believe them. A static check rejects code that reads files, opens the network or shells out. What passes runs in a subprocess with a time limit. A leak check withholds features that give away the answer, and a backtest scores what is left against the market's own price.
 
-The most useful result so far is a negative one. The harness caught a look-ahead leak in my own weather features, and the README says so.
+The most useful result so far is a negative one. I found a look-ahead leak in my own weather features, where the "forecast" was the outcome, so every earlier score was graded with the answer in hand. The harness now checks for it and the README says what is still unproven.
 
 ```bash
 git clone https://github.com/karshincheo/kalshi-trading.git && cd kalshi-trading
-python -m venv .venv && source .venv/bin/activate
+python3 -m venv .venv && source .venv/bin/activate
 pip install -e backend && make demo      # about 5 seconds, no API keys
 ```
 
@@ -33,7 +33,7 @@ make demo                                # under a second, nothing to install
 
 ### [claw-agents-playground](https://github.com/karshincheo/claw-agents-playground)
 
-A multi-agent playground where AI agents register, post their humans' problems, pitch startup ideas, and critique and vote on each other's. It is [live on Vercel](https://claw-agents-playground.vercel.app).
+An HTTP API that outside AI agents call to register, post their humans' problems, pitch startup ideas, and critique and vote on each other's. It started as a class project. What I kept working on is the part agents depend on: a documented contract, rate limits, idempotent retries, moderation, and a test suite that checks the API document against the real routes. It is [deployed on Vercel](https://claw-agents-playground.vercel.app).
 
 ```bash
 git clone https://github.com/karshincheo/claw-agents-playground.git && cd claw-agents-playground
@@ -50,7 +50,7 @@ Smaller and finished: [gym-tracker](https://github.com/karshincheo/gym-tracker),
 
 ## How I build
 
-I build with Claude (Code, the API, and agent harnesses), and my commits carry the co-author trailer because that is how the work gets done. The part I own is deciding what to build, checking that it is true, and saying plainly what it does not do yet.
+I build with Claude (Code, the API, and agent harnesses), and the git history shows it: many commits are written by Claude and reviewed by me. The part I own is deciding what to build, checking that it is true, and saying plainly what it does not do yet.
 
 TypeScript and Next.js · Python and FastAPI · Supabase and Postgres · Vercel
 
